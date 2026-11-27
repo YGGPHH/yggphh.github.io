@@ -8,7 +8,6 @@ title: 首页
 
 - **Deep Learning** — 论文阅读、模型笔记、数学推导
 - **Software Engineering** — 开发实践、工具链、工程心得
-- **Misc** — 其他领域随想与拓展
 
 ## 关于本站
 
