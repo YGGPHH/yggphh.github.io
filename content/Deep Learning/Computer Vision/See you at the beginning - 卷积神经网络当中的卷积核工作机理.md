@@ -1,3 +1,11 @@
+---
+title: See you at the beginning - 卷积神经网络当中的卷积核工作机理
+tags:
+  - computer-vision
+  - deep-learning
+  - basics
+  - architectural-design
+---
 # 卷积神经网络
 站在 2026 年的今天对卷积神经网络这项十年前的技术进行回顾，不免有一种朝花夕拾的怀旧感，但今天基于 LLM 的生成式人工智能所取得的长足进展，一切都要归功于 2012 年 AlexNet 在 ILSVRC 的大放异彩。届时 Ilya 和 Hinton 带着他们的研究生 Alex 用 CUDA 和 GPU 编写出了第一个在大规模图像分类数据集上取得卓越效果的基于反向传播训练得到的卷积神经网络，引申了后续十余年深度学习在各个领域的发展。
 
