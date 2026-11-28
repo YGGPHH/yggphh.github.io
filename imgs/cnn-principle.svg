@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 558" width="1000" height="558" font-family="'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif">
+  <title>卷积神经网络工作原理</title>
+  <desc>上部：CNN 整体流程；下部：3x3 卷积核滑动窗口计算细节</desc>
+  <defs>
+    <marker id="arw" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#495057"/>
+    </marker>
+  </defs>
+
+  <!-- card background -->
+  <rect x="0" y="0" width="1000" height="558" rx="12" fill="#ffffff" stroke="#e9ecef"/>
+
+  <!-- ============ Panel A: overall pipeline ============ -->
+  <text x="30" y="42" font-size="16" font-weight="bold" fill="#284b63">① 整体流程：从图像到类别分数</text>
+
+  <!-- input image: 3 stacked squares (channels) -->
+  <rect x="57" y="78" width="60" height="60" fill="#d0e4f0" stroke="#5c87a6" stroke-width="1.5"/>
+  <rect x="51" y="84" width="60" height="60" fill="#d0e4f0" stroke="#5c87a6" stroke-width="1.5"/>
+  <rect x="45" y="90" width="60" height="60" fill="#e3eef7" stroke="#5c87a6" stroke-width="1.5"/>
+
+  <!-- conv1: 3 stacked feature maps -->
+  <rect x="195" y="83" width="55" height="55" fill="#84a59d" stroke="#5c7f79" stroke-width="1.5"/>
+  <rect x="189" y="89" width="55" height="55" fill="#84a59d" stroke="#5c7f79" stroke-width="1.5"/>
+  <rect x="183" y="95" width="55" height="55" fill="#9dbcb5" stroke="#5c7f79" stroke-width="1.5"/>
+
+  <!-- pool1 -->
+  <rect x="332" y="98" width="40" height="40" fill="#b8cec9" stroke="#8aa8a3" stroke-width="1.5"/>
+  <rect x="326" y="104" width="40" height="40" fill="#b8cec9" stroke="#8aa8a3" stroke-width="1.5"/>
+  <rect x="320" y="110" width="40" height="40" fill="#caded9" stroke="#8aa8a3" stroke-width="1.5"/>
+
+  <!-- conv2 -->
+  <rect x="457" y="88" width="50" height="50" fill="#84a59d" stroke="#5c7f79" stroke-width="1.5"/>
+  <rect x="451" y="94" width="50" height="50" fill="#84a59d" stroke="#5c7f79" stroke-width="1.5"/>
+  <rect x="445" y="100" width="50" height="50" fill="#9dbcb5" stroke="#5c7f79" stroke-width="1.5"/>
+
+  <!-- pool2 -->
+  <rect x="595" y="104" width="34" height="34" fill="#b8cec9" stroke="#8aa8a3" stroke-width="1.5"/>
+  <rect x="589" y="110" width="34" height="34" fill="#b8cec9" stroke="#8aa8a3" stroke-width="1.5"/>
+  <rect x="583" y="116" width="34" height="34" fill="#caded9" stroke="#8aa8a3" stroke-width="1.5"/>
+
+  <!-- fully connected bars -->
+  <rect x="710" y="90" width="12" height="60" rx="2" fill="#284b63"/>
+  <rect x="730" y="90" width="12" height="60" rx="2" fill="#284b63"/>
+  <rect x="750" y="90" width="12" height="60" rx="2" fill="#284b63"/>
+
+  <!-- output neurons -->
+  <circle cx="880" cy="92" r="7" fill="#f1f3f5" stroke="#284b63" stroke-width="1.5"/>
+  <circle cx="880" cy="109" r="7" fill="#ffd8a8" stroke="#284b63" stroke-width="1.5"/>
+  <circle cx="880" cy="126" r="7" fill="#f1f3f5" stroke="#284b63" stroke-width="1.5"/>
+  <circle cx="880" cy="143" r="7" fill="#f1f3f5" stroke="#284b63" stroke-width="1.5"/>
+
+  <!-- arrows -->
+  <line x1="123" y1="125" x2="177" y2="125" stroke="#495057" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="256" y1="125" x2="314" y2="125" stroke="#495057" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="378" y1="125" x2="439" y2="125" stroke="#495057" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="513" y1="125" x2="577" y2="125" stroke="#495057" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="635" y1="125" x2="704" y2="125" stroke="#495057" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="766" y1="125" x2="869" y2="125" stroke="#495057" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- stage labels -->
+  <g text-anchor="middle">
+    <text x="78" y="170" font-size="14" font-weight="bold" fill="#2b2b2b">输入</text>
+    <text x="78" y="186" font-size="12" fill="#868e96">32×32×3</text>
+    <text x="216" y="170" font-size="14" font-weight="bold" fill="#2b2b2b">卷积</text>
+    <text x="216" y="186" font-size="12" fill="#868e96">6×28×28</text>
+    <text x="345" y="170" font-size="14" font-weight="bold" fill="#2b2b2b">池化</text>
+    <text x="345" y="186" font-size="12" fill="#868e96">6×14×14</text>
+    <text x="475" y="170" font-size="14" font-weight="bold" fill="#2b2b2b">卷积</text>
+    <text x="475" y="186" font-size="12" fill="#868e96">16×10×10</text>
+    <text x="606" y="170" font-size="14" font-weight="bold" fill="#2b2b2b">池化</text>
+    <text x="606" y="186" font-size="12" fill="#868e96">16×5×5</text>
+    <text x="736" y="170" font-size="14" font-weight="bold" fill="#2b2b2b">全连接</text>
+    <text x="736" y="186" font-size="12" fill="#868e96">展平 → 加权</text>
+    <text x="880" y="170" font-size="14" font-weight="bold" fill="#2b2b2b">输出</text>
+    <text x="880" y="186" font-size="12" fill="#868e96">10 类分数</text>
+  </g>
+  <text x="970" y="207" font-size="12" fill="#868e96" text-anchor="end">每个卷积层后接 ReLU 激活（负值置 0）</text>
+
+  <line x1="30" y1="217" x2="970" y2="217" stroke="#e9ecef"/>
+
+  <!-- ============ Panel B: convolution detail ============ -->
+  <text x="30" y="247" font-size="16" font-weight="bold" fill="#284b63">② 卷积核如何工作（3×3 卷积核 · 步长 1）</text>
+
+  <!-- grid labels -->
+  <g text-anchor="middle" font-size="14" font-weight="bold" fill="#2b2b2b">
+    <text x="145" y="274">输入（5×5）</text>
+    <text x="376" y="274">卷积核（3×3）</text>
+    <text x="576" y="274">输出特征图（3×3）</text>
+  </g>
+
+  <!-- input cells: value 3 -> blue, value 1 -> near-white -->
+  <g stroke="#dee2e6" stroke-width="1">
+    <rect x="50" y="286" width="38" height="38" fill="#d0e4f0"/>
+    <rect x="88" y="286" width="38" height="38" fill="#d0e4f0"/>
+    <rect x="126" y="286" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="164" y="286" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="202" y="286" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="50" y="324" width="38" height="38" fill="#d0e4f0"/>
+    <rect x="88" y="324" width="38" height="38" fill="#d0e4f0"/>
+    <rect x="126" y="324" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="164" y="324" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="202" y="324" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="50" y="362" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="88" y="362" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="126" y="362" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="164" y="362" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="202" y="362" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="50" y="400" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="88" y="400" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="126" y="400" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="164" y="400" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="202" y="400" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="50" y="438" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="88" y="438" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="126" y="438" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="164" y="438" width="38" height="38" fill="#f8f9fa"/>
+    <rect x="202" y="438" width="38" height="38" fill="#f8f9fa"/>
+  </g>
+  <rect x="50" y="286" width="190" height="190" fill="none" stroke="#868e96" stroke-width="1.5"/>
+
+  <!-- input numbers -->
+  <g font-size="16" fill="#2b2b2b" text-anchor="middle">
+    <text x="69" y="311">3</text><text x="107" y="311">3</text><text x="145" y="311">1</text><text x="183" y="311">1</text><text x="221" y="311">1</text>
+    <text x="69" y="349">3</text><text x="107" y="349">3</text><text x="145" y="349">1</text><text x="183" y="349">1</text><text x="221" y="349">1</text>
+    <text x="69" y="387">1</text><text x="107" y="387">1</text><text x="145" y="387">1</text><text x="183" y="387">1</text><text x="221" y="387">1</text>
+    <text x="69" y="425">1</text><text x="107" y="425">1</text><text x="145" y="425">1</text><text x="183" y="425">1</text><text x="221" y="425">1</text>
+    <text x="69" y="463">1</text><text x="107" y="463">1</text><text x="145" y="463">1</text><text x="183" y="463">1</text><text x="221" y="463">1</text>
+  </g>
+
+  <!-- ghost window: next sliding position -->
+  <rect x="88" y="286" width="114" height="114" fill="none" stroke="#ff922b" stroke-width="2" stroke-dasharray="5 4" opacity="0.55"/>
+  <!-- current window -->
+  <rect x="50" y="286" width="114" height="114" fill="rgba(255,146,43,0.12)" stroke="#ff922b" stroke-width="3"/>
+
+  <!-- multiplication sign -->
+  <text x="275" y="390" font-size="26" font-weight="bold" fill="#495057" text-anchor="middle">×</text>
+
+  <!-- kernel cells -->
+  <g stroke="#dee2e6" stroke-width="1">
+    <rect x="310" y="315" width="44" height="44" fill="#fff3bf"/>
+    <rect x="354" y="315" width="44" height="44" fill="#f1f3f5"/>
+    <rect x="398" y="315" width="44" height="44" fill="#ffe3e3"/>
+    <rect x="310" y="359" width="44" height="44" fill="#fff3bf"/>
+    <rect x="354" y="359" width="44" height="44" fill="#f1f3f5"/>
+    <rect x="398" y="359" width="44" height="44" fill="#ffe3e3"/>
+    <rect x="310" y="403" width="44" height="44" fill="#fff3bf"/>
+    <rect x="354" y="403" width="44" height="44" fill="#f1f3f5"/>
+    <rect x="398" y="403" width="44" height="44" fill="#ffe3e3"/>
+  </g>
+  <rect x="310" y="315" width="132" height="132" fill="none" stroke="#868e96" stroke-width="1.5"/>
+  <g font-size="16" text-anchor="middle">
+    <text x="332" y="343" fill="#2b2b2b">1</text><text x="376" y="343" fill="#868e96">0</text><text x="420" y="343" fill="#c92a2a">-1</text>
+    <text x="332" y="387" fill="#2b2b2b">1</text><text x="376" y="387" fill="#868e96">0</text><text x="420" y="387" fill="#c92a2a">-1</text>
+    <text x="332" y="431" fill="#2b2b2b">1</text><text x="376" y="431" fill="#868e96">0</text><text x="420" y="431" fill="#c92a2a">-1</text>
+  </g>
+
+  <!-- equals sign -->
+  <text x="476" y="390" font-size="26" font-weight="bold" fill="#495057" text-anchor="middle">=</text>
+
+  <!-- output cells -->
+  <g stroke="#dee2e6" stroke-width="1">
+    <rect x="510" y="315" width="44" height="44" fill="#ffd8a8"/>
+    <rect x="554" y="315" width="44" height="44" fill="#cfe0dc"/>
+    <rect x="598" y="315" width="44" height="44" fill="#f1f3f5"/>
+    <rect x="510" y="359" width="44" height="44" fill="#cfe0dc"/>
+    <rect x="554" y="359" width="44" height="44" fill="#cfe0dc"/>
+    <rect x="598" y="359" width="44" height="44" fill="#f1f3f5"/>
+    <rect x="510" y="403" width="44" height="44" fill="#f1f3f5"/>
+    <rect x="554" y="403" width="44" height="44" fill="#f1f3f5"/>
+    <rect x="598" y="403" width="44" height="44" fill="#f1f3f5"/>
+  </g>
+  <rect x="510" y="315" width="44" height="44" fill="none" stroke="#ff922b" stroke-width="2.5"/>
+  <rect x="510" y="315" width="132" height="132" fill="none" stroke="#868e96" stroke-width="1.5"/>
+  <g font-size="16" fill="#2b2b2b" text-anchor="middle">
+    <text x="532" y="343">4</text><text x="576" y="343">4</text><text x="620" y="343">0</text>
+    <text x="532" y="387">2</text><text x="576" y="387">2</text><text x="620" y="387">0</text>
+    <text x="532" y="431">0</text><text x="576" y="431">0</text><text x="620" y="431">0</text>
+  </g>
+
+  <!-- computation steps -->
+  <text x="680" y="297" font-size="14" font-weight="bold" fill="#284b63">计算步骤</text>
+  <g font-size="14" fill="#2b2b2b">
+    <text x="680" y="330"><tspan font-weight="bold" fill="#284b63">①</tspan> 取输入上橙框的 3×3 区域</text>
+    <text x="680" y="360"><tspan font-weight="bold" fill="#284b63">②</tspan> 与卷积核对应位置相乘</text>
+    <text x="680" y="390"><tspan font-weight="bold" fill="#284b63">③</tspan> 全部求和 = 4 → 写入输出左上角</text>
+    <text x="680" y="420"><tspan font-weight="bold" fill="#284b63">④</tspan> 窗口右移 1 格（步长 1），重复扫全图</text>
+    <text x="680" y="450"><tspan font-weight="bold" fill="#284b63">⑤</tspan> 不同卷积核 → 不同特征（边缘、纹理）</text>
+  </g>
+
+  <!-- captions -->
+  <text x="145" y="496" font-size="13" fill="#495057" text-anchor="middle">橙框=当前窗口 · 虚框=下一位置</text>
+  <text x="50" y="528" font-size="14" fill="#495057">输出[i][j] = ΣΣ 输入[i+m][j+n] × 卷积核[m][n]（逐元素相乘后全部求和）</text>
+</svg>

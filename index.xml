@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+      <title>YGGPHH&#039;s Blog</title>
+      <link>https://yggphh.github.io</link>
+      <description>Last 10 notes on YGGPHH&#039;s Blog</description>
+      <generator>Quartz -- quartz.jzhao.xyz</generator>
+      <item>
+    <title>Basic Components</title>
+    <link>https://yggphh.github.io/deep-learning/basic-components/</link>
+    <guid>https://yggphh.github.io/deep-learning/basic-components/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>Deep Learning</title>
+    <link>https://yggphh.github.io/deep-learning/</link>
+    <guid>https://yggphh.github.io/deep-learning/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>Computer Vision</title>
+    <link>https://yggphh.github.io/deep-learning/computer-vision/</link>
+    <guid>https://yggphh.github.io/deep-learning/computer-vision/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>basics</title>
+    <link>https://yggphh.github.io/tags/basics</link>
+    <guid>https://yggphh.github.io/tags/basics</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>deep-learning</title>
+    <link>https://yggphh.github.io/tags/deep-learning</link>
+    <guid>https://yggphh.github.io/tags/deep-learning</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>machine-learning</title>
+    <link>https://yggphh.github.io/tags/machine-learning</link>
+    <guid>https://yggphh.github.io/tags/machine-learning</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>architectural-design</title>
+    <link>https://yggphh.github.io/tags/architectural-design</link>
+    <guid>https://yggphh.github.io/tags/architectural-design</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>computer-vision</title>
+    <link>https://yggphh.github.io/tags/computer-vision</link>
+    <guid>https://yggphh.github.io/tags/computer-vision</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>标签索引</title>
+    <link>https://yggphh.github.io/tags/</link>
+    <guid>https://yggphh.github.io/tags/</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:44 GMT</pubDate>
+  </item><item>
+    <title>See you at the beginning - 非线性激活函数与现代神经网络</title>
+    <link>https://yggphh.github.io/deep-learning/basic-components/see-you-at-the-beginning---%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E4%B8%8E%E7%8E%B0%E4%BB%A3%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C</link>
+    <guid>https://yggphh.github.io/deep-learning/basic-components/see-you-at-the-beginning---%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E4%B8%8E%E7%8E%B0%E4%BB%A3%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C</guid>
+    <description><![CDATA[ 什么是激活函数 在See you at the beginning - 卷积神经网络当中的卷积核工作机理当中，我们回顾了经典的卷积神经网络在前向传播推理的过程中是如何工作的。 卷积层（Convolutional Layer）本身——由卷积核 Kernel 进行特征提取——以及全连接层本质上进行的都是线性运算，也就是加权求和，如果没有非线性激活函数，即使再多的卷积层堆叠，最后的输出也等价于一次线性变换，神经网络本身无法通过线性变换端到端地学习高阶语义。 为什么深度网络必须有非线性？ 我们仍然以最基础的卷积神经网络为例。无论是卷积层在局部感受野进行加权求和并加偏置项b，还是全连接层执行矩阵乘法Wx... ]]></description>
+    <pubDate>Sat, 28 Nov 2026 17:39:19 GMT</pubDate>
+  </item>
+    </channel>
+  </rss>
