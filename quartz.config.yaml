@@ -75,7 +75,7 @@ plugins:
   - source: "@quartz-community/crawl-links"
     enabled: true
     options:
-      markdownLinkResolution: shortest
+      markdownLinkResolution: relative
     order: 60
   - source: "@quartz-community/description"
     enabled: true
@@ -145,9 +145,11 @@ plugins:
     enabled: true
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      folderDefaultState: open
     layout:
       position: left
-      priority: 50
+      priority: 20
   - source: "@quartz-community/graph"
     enabled: true
     layout:
@@ -234,13 +236,13 @@ plugins:
   - source: "@quartz-community/recent-notes"
     enabled: true
     options:
-      title: Recent Notes
-      limit: 5
+      title: "最近文章"
+      limit: 3
       linkToMore: false
-      showTags: true
+      showTags: false
     layout:
       position: left
-      priority: 25
+      priority: 40
   - source: "@quartz-community/spacer"
     enabled: true
     options: {}
@@ -273,7 +275,7 @@ plugins:
 layout:
   groups:
     toolbar:
-      priority: 35
+      priority: 15
       direction: row
       gap: 0.5rem
   byPageType:
